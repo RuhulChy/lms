@@ -10,6 +10,14 @@ public class ConnectionFactory {
 	public static final String USERNAME = "root";
 	public static final String PASSWORD = "buffy";
 	
+	static {
+	    try {
+	        Class.forName("com.mysql.cj.jdbc.Driver");
+	    } catch (ClassNotFoundException e) {
+	        throw new IllegalStateException("MySQL driver not found", e);
+	    }
+	}
+	
 	public static Connection requestConnection() throws SQLException {
 		
 		return DriverManager.getConnection(URL, USERNAME, PASSWORD);

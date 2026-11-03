@@ -3,3 +3,4 @@ build/
 target/
 *.class
 .settings/
+src/main/java/com/shu/library/scratch/
