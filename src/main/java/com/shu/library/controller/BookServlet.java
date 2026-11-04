@@ -14,39 +14,14 @@ import com.shu.library.dao.BookDAOImpl;
 import com.shu.library.dto.Book;
 import com.shu.library.dao.BookDAO;
 
-@WebServlet({"/books", "/books/new", "/books/add"})
+@WebServlet({"/books", "/books/new", "/books/add", "/books/edit", "/books/update"})
 public class BookServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
 	BookDAO bookDAO = new BookDAOImpl();
 	
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-    	
-    	if(req.getServletPath().equals("/books/new")) {
-    		req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
-    		return;
-    	}
-    		
-    		List<Book> books;
-        	try {
-    			books = bookDAO.findAll();
-    		} catch (SQLException e) {
-    			throw new ServletException("Could not load books", e);
-    		}
-        	
-        	req.setAttribute("books", books);
-        	req.getRequestDispatcher("/WEB-INF/views/book-list.jsp").forward(req, resp);
-    	
-    }
-    
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-    	
-    	req.setCharacterEncoding("UTF-8");
-    	Book b = new Book();
-    	
-    	//input check
+	private void inputValidation(HttpServletRequest req, HttpServletResponse resp, Book b) throws ServletException, IOException {
+		//input check
     	String title = req.getParameter("title");
     	if(title == null || title.trim().isEmpty()) {
     		req.setAttribute("error", "Title cannot be empty.");
@@ -97,6 +72,102 @@ public class BookServlet extends HttpServlet {
     	    return;
     	}
     	b.setTotalCopies(totalCopies);
+	}
+	
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    	
+    	if(req.getServletPath().equals("/books/new")) {
+    		req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
+    		return;
+    	}
+    	
+    	if(req.getServletPath().equals("/books/edit" )) {
+    		
+    		String idParam = req.getParameter("id");
+        	int id;
+        	Book b;
+
+        	if (idParam == null) {
+        	    
+        		resp.sendRedirect(req.getContextPath()+"/books");
+        	    return;
+        	}
+
+        	try {
+        	    id = Integer.parseInt(idParam.trim());
+        	} catch (NumberFormatException e) {
+        	    
+        		resp.sendRedirect(req.getContextPath()+"/books");
+        	    return;
+        	}
+        	
+        	try {
+				b = bookDAO.findById(id);
+			} catch (SQLException e) {
+				throw new ServletException("No such book", e);
+			}
+        	
+        	if(b==null) {
+        		resp.sendRedirect(req.getContextPath()+"/books");
+            	return;
+        	}
+        	
+        	req.setAttribute("book", b);
+        	req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
+        	return;
+    	}
+    		
+    		List<Book> books;
+        	try {
+    			books = bookDAO.findAll();
+    		} catch (SQLException e) {
+    			throw new ServletException("Could not load books", e);
+    		}
+        	
+        	req.setAttribute("books", books);
+        	req.getRequestDispatcher("/WEB-INF/views/book-list.jsp").forward(req, resp);
+    	
+    }
+    
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    	
+    	req.setCharacterEncoding("UTF-8");
+    	
+    	if(req.getServletPath().equals("/books/update")) {
+    		
+    		Book b = new Book();
+        	inputValidation(req, resp, b);
+        	
+        	String idParam = req.getParameter("id");
+        	int id;
+        	
+        	try {
+        	    id = Integer.parseInt(idParam.trim());
+        	} catch (NumberFormatException e) {
+        	    
+        		resp.sendRedirect(req.getContextPath()+"/books");
+        	    return;
+        	}
+        	
+        	b.setId(id);
+        	
+        	try {
+        		bookDAO.update(b);
+        	}
+        	catch(SQLException e) {
+        		throw new ServletException("Could not update the book", e);
+        	}
+        	
+        	resp.sendRedirect(req.getContextPath()+"/books");
+        	
+    		return;
+    		
+    	}
+    	
+    	Book b = new Book();
+    	inputValidation(req, resp, b);
     	
     	try {
     		bookDAO.add(b);

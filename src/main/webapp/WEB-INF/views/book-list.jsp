@@ -22,6 +22,7 @@
 				<th>ISBN</th>
 				<th>Total copies</th>
 				<th>Available copies</th>
+				<th></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -33,6 +34,7 @@
 					<td><c:out value="${b.isbn}" /></td>
 					<td>${b.totalCopies}</td>
 					<td>${b.availableCopies}</td>
+					<td><a href="${pageContext.request.contextPath}/books/edit?id=${b.id}">Edit</a></td>
 				</tr>
 			</c:forEach>
 		</tbody>
