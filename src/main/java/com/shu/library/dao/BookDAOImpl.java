@@ -47,7 +47,21 @@ public class BookDAOImpl implements BookDAO{
 	@Override
 	public boolean add(Book b) throws SQLException {
 		
-		return false;
+		String query = "INSERT INTO books(title, author, isbn, total_copies, available_copies) VALUES("
+				+ "?, ?, ?, ?, ?)";
+		
+		try(Connection con = ConnectionFactory.requestConnection();
+				PreparedStatement pstmt = con.prepareStatement(query);) {
+			pstmt.setString(1, b.getTitle());
+			pstmt.setString(2, b.getAuthor());
+			pstmt.setString(3, b.getIsbn());
+			pstmt.setInt(4, b.getTotalCopies());
+			pstmt.setInt(5, b.getTotalCopies());
+			
+			int rows = pstmt.executeUpdate();
+			return rows>0;
+		}
+		
 	}
 
 	@Override

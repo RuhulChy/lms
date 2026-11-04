@@ -8,9 +8,12 @@
 <title>Book List</title>
 </head>
 <body>
-
+	
+	<a href="${pageContext.request.contextPath}/books/new">Click to add new books</a>
+	
 	<h2>List of all the books:</h2>
-	<table border="1">
+	<section>
+		<table border="1">
 		<thead>
 			<tr>
 				<th>ID</th>
@@ -34,5 +37,6 @@
 			</c:forEach>
 		</tbody>
 	</table>
+	</section>
 </body>
 </html>
