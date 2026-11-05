@@ -9,6 +9,10 @@
 </head>
 <body>
 	
+	<p>
+		<c:out value="${error}" />
+	</p>
+	
 	<a href="${pageContext.request.contextPath}/books/new">Click to add new books</a>
 	
 	<h2>List of all the books:</h2>
@@ -23,6 +27,7 @@
 				<th>Total copies</th>
 				<th>Available copies</th>
 				<th></th>
+				<th></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -35,6 +40,13 @@
 					<td>${b.totalCopies}</td>
 					<td>${b.availableCopies}</td>
 					<td><a href="${pageContext.request.contextPath}/books/edit?id=${b.id}">Edit</a></td>
+					<td>
+						<form action="${pageContext.request.contextPath}/books/delete" method="post"
+						onsubmit="return confirm('Delete this book?')">
+							<input type="hidden" name="id" value="${b.id}">
+							<button type="submit">Delete</button>
+						</form>
+					</td>
 				</tr>
 			</c:forEach>
 		</tbody>

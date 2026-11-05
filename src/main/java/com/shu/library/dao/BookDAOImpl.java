@@ -73,7 +73,7 @@ public class BookDAOImpl implements BookDAO {
 				+ "?, ?, ?, ?, ?)";
 
 		try (Connection con = ConnectionFactory.requestConnection();
-				PreparedStatement pstmt = con.prepareStatement(query);) {
+				PreparedStatement pstmt = con.prepareStatement(query)) {
 			pstmt.setString(1, b.getTitle());
 			pstmt.setString(2, b.getAuthor());
 			pstmt.setString(3, b.getIsbn());
@@ -92,7 +92,7 @@ public class BookDAOImpl implements BookDAO {
 		String query = "UPDATE books SET title = ?, author = ?, isbn = ?, total_copies = ?, available_copies = ? WHERE id = ?";
 		
 		try (Connection con = ConnectionFactory.requestConnection();
-				PreparedStatement pstmt = con.prepareStatement(query);) {
+				PreparedStatement pstmt = con.prepareStatement(query)) {
 			pstmt.setString(1, b.getTitle());
 			pstmt.setString(2, b.getAuthor());
 			pstmt.setString(3, b.getIsbn());
@@ -107,8 +107,16 @@ public class BookDAOImpl implements BookDAO {
 
 	@Override
 	public boolean delete(int id) throws SQLException {
-
-		return false;
+		
+		String query = "DELETE FROM books WHERE id = ?";
+		
+		try(Connection con = ConnectionFactory.requestConnection();
+				PreparedStatement pstmt = con.prepareStatement(query)) {
+			
+			pstmt.setInt(1, id);
+			int rows = pstmt.executeUpdate();
+			return rows > 0;
+		}
 	}
 
 }
