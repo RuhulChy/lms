@@ -18,34 +18,34 @@ import com.shu.library.dao.BookDAO;
 public class BookServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-	BookDAO bookDAO = new BookDAOImpl();
+	private final BookDAO bookDAO = new BookDAOImpl();
 
-	private void inputValidation(HttpServletRequest req, HttpServletResponse resp, Book b)
+	private boolean inputValidation(HttpServletRequest req, HttpServletResponse resp, Book b)
 			throws ServletException, IOException {
 		// input check
 		String title = req.getParameter("title");
 		if (title == null || title.trim().isEmpty()) {
 			req.setAttribute("error", "Title cannot be empty.");
 			req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
-			return;
+			return false;
 		}
 		b.setTitle(title.trim());
 
 		// input check
 		String author = req.getParameter("author");
-		if (title == null || title.trim().isEmpty()) {
+		if (author == null || author.trim().isEmpty()) {
 			req.setAttribute("error", "Author cannot be empty.");
 			req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
-			return;
+			return false;
 		}
 		b.setAuthor(author.trim());
 
 		// input check
 		String isbn = req.getParameter("isbn");
-		if (title == null || title.trim().isEmpty()) {
+		if (isbn == null || isbn.trim().isEmpty()) {
 			req.setAttribute("error", "ISBN cannot be empty.");
 			req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
-			return;
+			return false;
 		}
 		b.setIsbn(isbn.trim());
 
@@ -56,7 +56,7 @@ public class BookServlet extends HttpServlet {
 		if (copiesParam == null) {
 			req.setAttribute("error", "Total copies is required.");
 			req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
-			return;
+			return false;
 		}
 
 		try {
@@ -64,15 +64,16 @@ public class BookServlet extends HttpServlet {
 		} catch (NumberFormatException e) {
 			req.setAttribute("error", "Total copies must be a whole number.");
 			req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
-			return;
+			return false;
 		}
 
 		if (totalCopies < 1) {
 			req.setAttribute("error", "Total copies cannot be less than 1.");
 			req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
-			return;
+			return false;
 		}
 		b.setTotalCopies(totalCopies);
+		return true;
 	}
 
 	@Override
@@ -138,11 +139,14 @@ public class BookServlet extends HttpServlet {
 
 		if (req.getServletPath().equals("/books/update")) {
 
-			Book b = new Book();
-			inputValidation(req, resp, b);
-
 			String idParam = req.getParameter("id");
 			int id;
+			
+			if (idParam == null) {
+
+				resp.sendRedirect(req.getContextPath() + "/books");
+				return;
+			}
 
 			try {
 				id = Integer.parseInt(idParam.trim());
@@ -151,8 +155,16 @@ public class BookServlet extends HttpServlet {
 				resp.sendRedirect(req.getContextPath() + "/books");
 				return;
 			}
-
+			
+			Book b = new Book();
 			b.setId(id);
+			req.setAttribute("book", b);
+			
+			if (!inputValidation(req, resp, b)) {
+			    return;
+			}
+
+			
 
 			try {
 				bookDAO.update(b);
@@ -211,8 +223,10 @@ public class BookServlet extends HttpServlet {
 		}
 
 		Book b = new Book();
-		inputValidation(req, resp, b);
-
+		if (!inputValidation(req, resp, b)) {
+		    return;
+		}
+		
 		try {
 			bookDAO.add(b);
 		} catch (SQLException e) {

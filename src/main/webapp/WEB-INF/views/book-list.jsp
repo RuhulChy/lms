@@ -13,7 +13,9 @@
 		<c:out value="${error}" />
 	</p>
 	
-	<a href="${pageContext.request.contextPath}/books/new">Click to add new books</a>
+	<a href="${pageContext.request.contextPath}/books/new">Click to add new books</a><br>
+	
+	<a href="${pageContext.request.contextPath}/logout">Logout</a>
 	
 	<h2>List of all the books:</h2>
 	<section>

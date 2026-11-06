@@ -2,7 +2,7 @@ USE library_db;
 
 INSERT INTO users(name, password_hash)
 VALUES(
-    'shu', 'placeholder'
+    'shu', '$2a$10$lMbYWk3vQXHkQboTjsU9o.R4FWNdjWv5i8HkKmGiu.5gU4g2H54X6'
 );
 
 INSERT INTO books(title, author, isbn, total_copies, available_copies)
