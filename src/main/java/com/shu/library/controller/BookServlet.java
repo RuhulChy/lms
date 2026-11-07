@@ -14,7 +14,7 @@ import com.shu.library.dao.BookDAOImpl;
 import com.shu.library.dto.Book;
 import com.shu.library.dao.BookDAO;
 
-@WebServlet({ "/books", "/books/new", "/books/add", "/books/edit", "/books/update", "/books/delete" })
+@WebServlet({ "/books", "/books/new", "/books/add", "/books/edit", "/books/update", "/books/delete", "" })
 public class BookServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
@@ -78,7 +78,12 @@ public class BookServlet extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-
+		
+		if (req.getServletPath().equals("")) {
+			resp.sendRedirect(req.getContextPath() + "/books");
+			return;
+		}
+		
 		if (req.getServletPath().equals("/books/new")) {
 			req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
 			return;
@@ -169,6 +174,11 @@ public class BookServlet extends HttpServlet {
 			try {
 				bookDAO.update(b);
 			} catch (SQLException e) {
+				if(e.getErrorCode() == 1062) {
+					req.setAttribute("error", "A book with this ISBN already exists.");
+					req.getRequestDispatcher("/WEB-INF/views/book-form.jsp").forward(req, resp);
+					return;
+				}
 				throw new ServletException("Could not update the book", e);
 			}
 
