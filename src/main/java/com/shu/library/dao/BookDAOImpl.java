@@ -88,9 +88,9 @@ public class BookDAOImpl implements BookDAO {
 
 	@Override
 	public boolean update(Book b) throws SQLException {
-		
-		String query = "UPDATE books SET title = ?, author = ?, isbn = ?, total_copies = ?, available_copies = ? WHERE id = ?";
-		
+
+	String query = "UPDATE books SET title = ?, author = ?, isbn = ?, available_copies = available_copies + (? - total_copies), total_copies = ? WHERE id = ?";
+
 		try (Connection con = ConnectionFactory.requestConnection();
 				PreparedStatement pstmt = con.prepareStatement(query)) {
 			pstmt.setString(1, b.getTitle());
@@ -107,16 +107,43 @@ public class BookDAOImpl implements BookDAO {
 
 	@Override
 	public boolean delete(int id) throws SQLException {
-		
+
 		String query = "DELETE FROM books WHERE id = ?";
-		
+
 		try(Connection con = ConnectionFactory.requestConnection();
 				PreparedStatement pstmt = con.prepareStatement(query)) {
-			
+
 			pstmt.setInt(1, id);
 			int rows = pstmt.executeUpdate();
 			return rows > 0;
 		}
+	}
+
+	@Override
+	public List<Book> findAvailable() throws SQLException {
+
+		List<Book> availableBooks = new ArrayList<Book>();
+		String query = "SELECT id, title, author, isbn, total_copies, available_copies FROM books WHERE available_copies>0 ORDER BY title";
+
+		try (Connection con = ConnectionFactory.requestConnection();
+				PreparedStatement pstmt = con.prepareStatement(query);
+				ResultSet res = pstmt.executeQuery()) {
+
+			while (res.next()) {
+				int id = res.getInt("id");
+				String title = res.getString("title");
+				String author = res.getString("author");
+				String isbn = res.getString("isbn");
+				int totalCopies = res.getInt("total_copies");
+				int availableCopies = res.getInt("available_copies");
+
+				Book b = new Book(id, title, author, isbn, totalCopies, availableCopies);
+				availableBooks.add(b);
+			}
+
+		}
+		return availableBooks;
+
 	}
 
 }

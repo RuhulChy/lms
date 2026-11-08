@@ -11,4 +11,5 @@ public interface BookDAO {
 	boolean add(Book b) throws SQLException;
 	boolean update(Book b) throws SQLException;
 	boolean delete(int id) throws SQLException;
+	List<Book> findAvailable() throws SQLException;
 }
