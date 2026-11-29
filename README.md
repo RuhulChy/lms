@@ -14,7 +14,13 @@ I built this as a deliberate, time-boxed rehearsal of the classic Java web stack
 
 ## Tech stack
 
-Java, Servlets (`javax.servlet`), JSP with EL and JSTL, JDBC with the DAO/DTO pattern, MySQL 8, Apache Tomcat 9, jBCrypt, built in Eclipse as a Dynamic Web Project.
+![Tech stack](https://skillicons.dev/icons?i=java,mysql,html)
+
+Servlets, JSP + JSTL, JDBC, jBCrypt
+
+## Dev tools
+
+![Dev tools](https://skillicons.dev/icons?i=eclipse,git,github)
 
 ## How it works
 
