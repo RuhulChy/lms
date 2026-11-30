@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.shu.library.connection.ConnectionFactory;
-import com.shu.library.dto.Book;
 import com.shu.library.dto.Issue;
 
 public class IssueDAOImpl implements IssueDAO {

@@ -1,0 +1,312 @@
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ============================
+   COLOUR PALETTE
+============================ */
+
+:root {
+    --cyan: #5FDBFD;
+    --cream: #F4EBA7;
+    --yellow: #F9C62C;
+    --mint: #80EED3;
+    --green: #00E3B5;
+
+    --black: #131313;
+    --white: #FFFFFF;
+
+    --text-muted: #666666;
+    --border: #EAEAEA;
+
+    --radius: 12px;
+    --shadow: 0 4px 20px rgba(19, 19, 19, 0.04);
+}
+
+
+/* ============================
+   GLOBAL STYLES
+============================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(
+        120deg,
+        #FFF9E5,
+        #F0FFFA,
+        #F0FAFF
+    );
+    color: var(--black);
+    min-height: 100vh;
+    padding: 48px 5%;
+    line-height: 1.6;
+}
+
+h1, h2, h3, legend {
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--black);
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+
+/* ============================
+   LINKS
+============================ */
+
+a {
+    color: var(--black);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #159CBF;
+}
+
+
+/* ============================
+   FORMS
+============================ */
+
+form {
+    max-width: 560px;
+    width: 100%;
+    background: var(--white);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+fieldset {
+    border: none;
+}
+
+legend {
+    font-size: 21px;
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--black);
+
+    background: var(--white);
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(95, 219, 253, 0.15);
+}
+
+input[type="hidden"] {
+    display: none;
+}
+
+
+/* ============================
+   BUTTONS
+============================ */
+
+button,
+input[type="submit"] {
+    padding: 12px 24px;
+
+    background: var(--yellow);
+    color: var(--black);
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background: #EAB91F;
+    transform: translateY(-1px);
+}
+
+
+/* ============================
+   TABLES
+============================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+    font-size: 14px;
+}
+
+th {
+    background: #FFF9E5;
+    font-weight: 600;
+    text-align: left;
+}
+
+th, td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    color: #444444;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #FAFAF5;
+}
+
+
+/* ============================
+   ERROR MESSAGES
+============================ */
+
+p:has(+ form) {
+    color: #B42318;
+}
+
+
+/* ============================
+   RESPONSIVE DESIGN
+============================ */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 24px 16px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    form {
+        padding: 24px 18px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 11px 9px;
+    }
+
+}
+
+/* ============================
+   BOOK LIST TABLE FIX
+============================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #E0E0E0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+th, td {
+    border: 1px solid #E0E0E0;
+    padding: 16px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+/* Table header */
+th {
+    background: #FFF9E5;
+    font-weight: 600;
+}
+
+/* Alternating row backgrounds */
+tbody tr:nth-child(even) {
+    background: #FAFAF6;
+}
+
+tbody tr:hover {
+    background: #F0FBF8;
+}
+
+/* Remove global form styling from forms inside table cells */
+td form {
+    max-width: none;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* Keep delete buttons compact */
+td button {
+    margin: 0;
+    white-space: nowrap;
+}

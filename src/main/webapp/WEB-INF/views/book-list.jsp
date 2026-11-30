@@ -6,6 +6,8 @@
 <head>
 <meta charset="UTF-8">
 <title>Book List</title>
+<link rel="stylesheet"
+      href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 	
@@ -14,6 +16,10 @@
 	</p>
 	
 	<a href="${pageContext.request.contextPath}/books/new">Click to add new books</a><br>
+	
+	<a href="${pageContext.request.contextPath}/issue">Click to issue a book</a><br>
+	
+	<a href="${pageContext.request.contextPath}/return">Click to return books currently out</a><br>
 	
 	<a href="${pageContext.request.contextPath}/logout">Logout</a>
 	

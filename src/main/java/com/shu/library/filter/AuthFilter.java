@@ -18,9 +18,21 @@ public class AuthFilter implements Filter {
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
 			throws ServletException, IOException {
-
+		
 		HttpServletRequest req = (HttpServletRequest) request;
 		HttpServletResponse resp = (HttpServletResponse) response;
+		
+		String path = req.getServletPath();
+
+		if (path.equals("/login") || path.equals("/logout")
+		        || path.startsWith("/css/")
+		        || path.startsWith("/js/")
+		        || path.startsWith("/images/")) {
+
+		    chain.doFilter(req, resp);
+		    return;
+		}
+
 
 		if (req.getServletPath().equals("/login") || req.getServletPath().equals("/logout")) {
 
