@@ -76,7 +76,20 @@ Not included on purpose: fines, reports, email, multiple roles, signup, member m
 
 ## Screenshots
 
-_To be added._
+### Login
+![Login Page](screenshots/login.png)
+
+### Book List
+![Book List](screenshots/book-list.png)
+
+### Add Book
+![Add Book](screenshots/add-book.png)
+
+### Edit Book
+![Edit Book](screenshots/edit-book.png)
+
+### Issue Book
+![Issue Book](screenshots/issue-book.png)
 
 ## What I learned
 
